@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinhué Báez · Liderazgo en ingeniería y DevOps</title>
+<meta name="description" content="Sitio personal de Sinhué Báez, líder de equipos de ingeniería y DevOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef2f4;
+    --ink: #14212b;
+    --muted: #4c5d69;
+    --line: #c5d0d6;
+    --signal: #0a6b73;
+    --signal-soft: #d4e8ea;
+    --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--body);
+  }
+  a { color: var(--signal); text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.top { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+  header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .brand { font: 700 1.05rem var(--head); }
+  nav { display: flex; gap: 1.25rem; }
+  nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--signal); }
+
+  .hero { padding: 5rem 0 3.5rem; }
+  h1 {
+    font: 700 clamp(2.4rem, 7vw, 4.2rem)/1.05 var(--head);
+    letter-spacing: -0.02em;
+    margin: 0 0 1.25rem;
+    max-width: 14ch;
+  }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 56ch; margin: 0 0 2rem; }
+  .btn {
+    display: inline-block; padding: .8rem 1.4rem; border-radius: 4px;
+    background: var(--signal); color: #fff; text-decoration: none; font-weight: 500;
+  }
+  .btn:hover { background: #07545a; }
+
+  /* Trayectoria como pipeline: es una secuencia real */
+  .pipeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; }
+  .pipeline::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 2px; background: var(--line);
+  }
+  .pipeline li { position: relative; padding-top: 2.1rem; padding-right: 1rem; }
+  .pipeline li::before {
+    content: ""; position: absolute; top: 4px; left: 0; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--paper); border: 3px solid var(--signal);
+  }
+  .pipeline li.next::before { border-style: dashed; border-color: var(--muted); }
+  .pipeline .year { font: 700 .95rem var(--head); color: var(--signal); }
+  .pipeline li.next .year { color: var(--muted); }
+  .pipeline .role { font-weight: 500; margin: .15rem 0; }
+  .pipeline .where { color: var(--muted); font-size: .95rem; }
+
+  section { padding: 3rem 0; border-top: 1px solid var(--line); }
+  h2 { font: 700 1.6rem/1.2 var(--head); margin: 0 0 1.25rem; letter-spacing: -0.01em; }
+  p { margin: 0 0 1rem; max-width: 62ch; }
+
+  .certs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+  .certs li { background: var(--signal-soft); padding: .55rem .9rem; border-radius: 4px; font-weight: 500; font-size: .98rem; }
+
+  footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+
+  @media (max-width: 640px) {
+    .hero { padding: 3rem 0 2.5rem; }
+    .pipeline { grid-template-columns: 1fr; gap: 1.5rem; }
+    .pipeline::before { left: 7px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+    .pipeline li { padding: 0 0 0 2.2rem; }
+    .pipeline li::before { top: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">Sinhué Báez</span>
+    <nav aria-label="Principal">
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Equipos de ingeniería que entregan.</h1>
+      <p class="lead">Más de 10 años liderando equipos de software y DevOps en más de 10 países, con tecnología sólida y comunicación clara con los stakeholders.</p>
+      <a class="btn" href="#contacto">Hablemos</a>
+    </div>
+
+    <section id="trayectoria" aria-labelledby="t-titulo">
+      <h2 id="t-titulo">Trayectoria</h2>
+      <ol class="pipeline">
+        <li>
+          <div class="year">2016–2023</div>
+          <div class="role">Software Engineering Manager</div>
+          <div class="where">CAT² México</div>
+        </li>
+        <li>
+          <div class="year">2023–2026</div>
+          <div class="role">DevOps Manager</div>
+          <div class="where">CAT² global</div>
+        </li>
+        <li class="next">
+          <div class="year">Siguiente</div>
+          <div class="role">Abierto a nuevas oportunidades</div>
+          <div class="where">Liderazgo en ingeniería</div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="sobre-mi" aria-labelledby="s-titulo">
+      <h2 id="s-titulo">Sobre mí</h2>
+      <img src="img/bullet-point-1.png" alt="Bullet point">
+      <p>Lidero equipos multifuncionales y he implementado proyectos de ingeniería de software con stakeholders de todo el mundo.</p>
+      <p>He pilotado e implementado herramientas de IA en equipos de desarrollo. También doy charlas y me gusta explicar tecnología a públicos distintos.</p>
+      <h2 style="margin-top:2rem">Certificaciones</h2>
+      <ul class="certs">
+        <li>Azure Administrator Associate</li>
+        <li>DevOps Engineer Expert</li>
+      </ul>
+    </section>
+
+    <section id="contacto" aria-labelledby="c-titulo">
+      <h2 id="c-titulo">Contacto</h2>
+      <p>Escríbeme a <a href="mailto:tu@correo.com">tu@correo.com</a> o encuéntrame en <a href="https://www.linkedin.com/">LinkedIn</a>.</p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sinhué Báez</div>
+</footer>
+
+</body>
+</html>
